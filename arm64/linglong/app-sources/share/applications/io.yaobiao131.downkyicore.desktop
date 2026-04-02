@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=DownKyi
+Name[zh_CN]=哔哩下载姬
+Comment=Powerful Bilibili downloader
+Comment[zh_CN]=强大的B站视频下载工具
+Exec=/opt/apps/io.yaobiao131.downkyicore/files/bin/io.yaobiao131.downkyicore
+Icon=io.yaobiao131.downkyicore
+Terminal=false
+Categories=Utility;Network;

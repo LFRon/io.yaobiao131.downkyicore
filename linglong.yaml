@@ -1,0 +1,49 @@
+version: "1"
+
+package:
+  id: io.yaobiao131.downkyicore
+  name: 哔哩下载姬
+  version: 1.0.24.0
+  kind: app
+  description: |
+    强大的哔哩哔哩下载器, 支持下载4K视频、音视频提取、去水印等强大功能
+
+base: org.deepin.base/25.2.2
+runtime: null
+##Add GTK3 & GTK4 Fcitx5-Frontend
+command:
+  - "/opt/apps/io.yaobiao131.downkyicore/files/bin/io.yaobiao131.downkyicore"
+
+sources:
+    - kind: file
+      url: https://github.com/yaobiao131/downkyicore/releases/download/v1.0.24/downkyi_1.0.24_linux_self-contained_amd64.deb
+      digest: acf5c0b0f67508fd53ea743da626ace2c287504e3cff96b0975216b2a850fc2c
+
+build: |
+    ## 环境设置
+    set -x
+    SOURCES="linglong/app-sources"
+    export PATH=$PATH:/usr/libexec/linglong/builder/helper
+    BINNAME=${LINGLONG_APPID}
+    cd ${SOURCES}
+
+    # 清理多余目录
+    rm -rf deb ${LINGLONG_APPID}
+    # 将deb挪过来并进行解压
+    mv ../sources/*.deb target.deb
+    dpkg-deb -R target.deb deb
+    # 将deb内的应用本体拷贝出来
+    mv ./deb/opt/cn.bzdrs.downkyi ${LINGLONG_APPID}
+    # 删除多余的deb目录与安装包
+    rm -rf deb target.deb
+
+    # 写入启动脚本
+    echo "#!/bin/bash" > bin/${BINNAME}
+    echo "exec \"${PREFIX}/${LINGLONG_APPID}/DownKyi\" \"\$@\"" >> bin/${BINNAME}
+    chmod -R 755 *
+
+    # 进行安装
+    cp -a bin $PREFIX
+    cp -a ${LINGLONG_APPID} $PREFIX
+    cp -a share $PREFIX
+    # cp -a libs $PREFIX/lib

@@ -1,0 +1,2 @@
+#!/bin/bash
+exec "/opt/apps/io.yaobiao131.downkyicore/files/io.yaobiao131.downkyicore/DownKyi" "$@"
